@@ -599,6 +599,15 @@ Two versions travel with the artifact. `schemaVersion` is semver and versions th
 
 A minor version can add optional properties and field keys. Ignore properties you don't recognize, at any level, and render a field key you don't know as a text input with its `label` and `requirement`. The schema allows both, so a newer minor version still validates against an older schema of the same major version.
 
+Every [release](https://github.com/Shopify/worldwide/releases) of this gem carries the three files as release assets:
+
+| | URL |
+|---|---|
+| Latest | `https://github.com/Shopify/worldwide/releases/latest/download/address-components.json` |
+| One release, pinned | `https://github.com/Shopify/worldwide/releases/download/v<version>/address-components.json` |
+
+Replace the file name to get `manifest.json` or `address-components.schema.json`, and follow GitHub's redirect (`curl -L`). A gem release that doesn't change the content carries the same artifact, with the same `release`, as the release before it: compare `release`, not the gem version, to know whether the content changed. The release notes list the countries whose data changed. Download the files from a server or at build time: GitHub doesn't let a web page fetch release assets from a browser.
+
 Field keys are the artifact's vocabulary (`postalCode`, `provinceCode`, `countryCode`, `additionalInformation`), not the parameter names of any particular API. The artifact and its schema are the contract; the Ruby methods the exporter reads are not part of it. The artifact is not a validation contract, not shop configuration, and not a statement of which countries Shopify supports.
 
 ### 🗓  / ⌚  Date and Time formats
